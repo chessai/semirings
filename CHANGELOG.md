@@ -1,3 +1,7 @@
+Unreleased
+----------
+* Document where `Star (Tropical e a)` follows the law of `Star`
+
 0.7: [2024-05-21]
 -----------------
 * Add `Data.Semiring.Directed` for the semiring of directed sets.

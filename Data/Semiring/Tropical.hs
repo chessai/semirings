@@ -117,5 +117,13 @@ instance forall e a. (Ord a, Monoid.Monoid a, Extremum e) => Semiring (Tropical 
   fromNatural 0 = zero
   fromNatural _ = one
 
+-- | This instance follows the law of 'Star' only at those @x@ where
+--   @'one' '+' x = 'one'@: at 'Infinity', and at @'Tropical' a@ where
+--   @a '>=' 'mempty'@ for ''Minima', or @a '<=' 'mempty'@ for ''Maxima'.
+--
+--   Elsewhere the law fails. For ''Minima' and @x = 'Tropical' ('Monoid.Sum' (-2))@,
+--   @'star' x@ is @'Tropical' ('Monoid.Sum' 0)@, but @'one' '+' x '*' 'star' x@ is
+--   @'Tropical' ('Monoid.Sum' (-2))@. No other 'star' would do better there: the law asks for
+--   a @y@ with @y = 'min' 0 (y - 2)@, and there is none.
 instance forall e a. (Ord a, Monoid.Monoid a, Extremum e) => Star (Tropical e a) where
   star _ = one
